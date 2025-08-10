@@ -42,15 +42,15 @@ void shutdown_stream(const std::shared_ptr<ssl::stream<beast::tcp_stream>> &stre
         throw beast::system_error{ec};
 }
 
-void request(http::verb method, const std::string &host, std::string target, std::string body, std::unique_ptr<std::unordered_map<std::string, std::string>> headers) {
-    request(std::move(method), std::move(host), std::move(target), 443, std::move(body), std::move(headers));
+void request(http::verb method, const std::string &host, const std::string &target, const std::string& body, std::unique_ptr<std::unordered_map<std::string, std::string>> headers) {
+    request(method, host, target, 443, body, std::move(headers));
 }
 
-void request(http::verb method, const std::string &host, std::string target, std::string body) {
-    request(std::move(method), std::move(host), std::move(target), 443, std::move(body), nullptr);
+void request(http::verb method, const std::string &host, const std::string &target, const std::string& body) {
+    request(method, host, target, 443, body, nullptr);
 }
 
-void request(http::verb method, const std::string &host, std::string target, int port, std::string body, std::unique_ptr<std::unordered_map<std::string, std::string>> headers) {
+void request(http::verb method, const std::string &host, const std::string& target, int port, const std::string& body, std::unique_ptr<std::unordered_map<std::string, std::string>> headers) {
 
     BOOST_LOG_TRIVIAL(info) << "Opening connection to [" << host << ":" << port << "]";
 

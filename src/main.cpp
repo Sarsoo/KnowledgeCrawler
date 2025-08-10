@@ -29,58 +29,59 @@ int main(int argc, const char *argv[]) {
     kc::AppContext app_context;
     app_context.load_config(argc, argv);
 
-    init_logging((*app_context.config)["logpath"].as<std::string>());
+    if(app_context.config)
+    {
+        init_logging((*app_context.config)["logpath"].as<std::string>());
 
-    try {
-        BOOST_LOG_TRIVIAL(info) << "================================";
-        BOOST_LOG_TRIVIAL(info) << "              kc";
-        BOOST_LOG_TRIVIAL(info) << "================================";
-        BOOST_LOG_TRIVIAL(info) << "Starting up....";
+        try {
+            BOOST_LOG_TRIVIAL(info) << "================================";
+            BOOST_LOG_TRIVIAL(info) << "              kc";
+            BOOST_LOG_TRIVIAL(info) << "================================";
+            BOOST_LOG_TRIVIAL(info) << "Starting up....";
 
 #ifdef __cpp_lib_execution
-        BOOST_LOG_TRIVIAL(debug) << "Compiled with parallel loops";
+            BOOST_LOG_TRIVIAL(debug) << "Compiled with parallel loops";
 #else
-        BOOST_LOG_TRIVIAL(debug) << "Compiled WITHOUT parallel loops";
+            BOOST_LOG_TRIVIAL(debug) << "Compiled WITHOUT parallel loops";
 #endif
 
-        if(app_context.config)
-        {
-            if (const auto command = app_context.command(); !command.empty())
-            {
-                if (command == CMD_VALIDATE_TASKS)
+
+                if (const auto command = app_context.command(); !command.empty())
                 {
-                    app_context.load_and_parse_cache(kc::LINKS);
-                    run_validate(app_context);
-                }
+                    if (command == CMD_VALIDATE_TASKS)
+                    {
+                        app_context.load_and_parse_cache(kc::LINKS);
+                        run_validate(app_context);
+                    }
 #ifdef WITH_OPENCV
-                else if (command == CMD_IMG_TASKS)
-                {
-                    app_context.load_and_parse_cache(kc::IMAGES);
-                    run_img(app_context);
-                }
+                    else if (command == CMD_IMG_TASKS)
+                    {
+                        app_context.load_and_parse_cache(kc::IMAGES);
+                        run_img(app_context);
+                    }
 #endif
-                else if (command == CMD_PRINT_TASKS)
-                {
-                    app_context.load_and_parse_cache();
-                    run_print(app_context);
+                    else if (command == CMD_PRINT_TASKS)
+                    {
+                        app_context.load_and_parse_cache();
+                        run_print(app_context);
+                    }
+                    else if (command == CMD_CURRENT_TASKS)
+                    {
+                        app_context.load_and_parse_cache(kc::TASKS);
+                        return run_current_tasks(app_context);
+                    }
                 }
-                else if (command == CMD_CURRENT_TASKS)
+                else
                 {
-                    app_context.load_and_parse_cache(kc::TASKS);
-                    return run_current_tasks(app_context);
+                    print_and_log_error("Command not found, exiting");
+                    return 1;
                 }
-            }
-            else
-            {
-                print_and_log_error("Command not found, exiting");
-                return 1;
-            }
 
-            return 0;
+                return 0;
         }
-    }
-    catch (const std::exception &e) {
-        print_and_log_error(std::format("Exception occurred - {}", e.what()));
+        catch (const std::exception &e) {
+            print_and_log_error(std::format("Exception occurred - {}", e.what()));
+        }
     }
 
     return 1;

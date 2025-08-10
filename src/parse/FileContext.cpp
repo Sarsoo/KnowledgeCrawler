@@ -58,9 +58,8 @@ void FileContext::parse(const ParseOperations operations)
 
 void FileContext::parse_links() {
     const std::regex link_regex(MD_MD_LINK_REGEX, std::regex::optimize);
-    const auto file_content = file_entry->get_content();
 
-    for (const auto& line : file_content) {
+    for (const auto file_content = file_entry->get_content(); const auto& line : file_content) {
         if (line.length() < MAX_LINE_LENGTH) {
             std::string line_content = line;
             std::smatch link_match;
@@ -78,9 +77,8 @@ void FileContext::parse_links() {
 
 void FileContext::parse_images() {
     const std::regex image_regex(MD_IMAGE_LINK_REGEX, std::regex::optimize);
-    const auto file_content = file_entry->get_content();
 
-    for (const auto& line : file_content) {
+    for (const auto file_content = file_entry->get_content(); const auto& line : file_content) {
         if (line.length() < MAX_LINE_LENGTH) {
             std::string line_content = line;
             std::smatch image_match;
@@ -102,9 +100,8 @@ void FileContext::parse_tags() {
 #else
     std::regex tag_regex(MD_TAG_REGEX, std::regex::optimize);
 #endif
-    const auto file_content = file_entry->get_content();
 
-    for (const auto& line : file_content) {
+    for (const auto file_content = file_entry->get_content(); const auto& line : file_content) {
         if (line.length() < MAX_LINE_LENGTH) {
             std::string line_content = line;
             std::smatch tag_match;
@@ -122,9 +119,8 @@ void FileContext::parse_tags() {
 
 void FileContext::parse_tasks() {
     const std::regex task_regex(TASK_REGEX, std::regex::optimize);
-    const auto file_content = file_entry->get_content();
 
-    for (const auto& line : file_content) {
+    for (const auto file_content = file_entry->get_content(); const auto& line : file_content) {
         if (line.length() < MAX_LINE_LENGTH) {
             std::string line_content = line;
             std::smatch task_match;

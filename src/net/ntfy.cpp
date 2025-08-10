@@ -36,7 +36,7 @@ std::unordered_map<std::string, std::string> Notification::get_attributes() cons
         {"Priority", get_urgency_string(priority)}
     };
 
-    if (tags.size() > 0) {
+    if (!tags.empty()) {
         attributes["Tags"] = boost::algorithm::join(tags, ",");
     }
 

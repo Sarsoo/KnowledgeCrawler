@@ -47,7 +47,7 @@ void AppContext::load_and_parse_cache(ParseOperations operations)
         file_cache->parse_all(operations);
 
 #ifdef __cpp_lib_execution
-        std::lock_guard<std::mutex> lock{m};
+        std::lock_guard lock{m};
 #endif
         file_caches.push_back(file_cache);
     });

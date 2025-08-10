@@ -26,7 +26,9 @@ FetchContent_MakeAvailable(Boost)
 find_package(OpenSSL REQUIRED)
 include_directories(${OPENSSL_INCLUDE_DIR})
 
-if(OPENCV)
+option(KC_OPENCV "Do you want to use the OpenCV library")
+
+if(KC_OPENCV)
 add_compile_definitions(WITH_OPENCV)
 find_package( OpenCV REQUIRED )
 include_directories( ${OpenCV_INCLUDE_DIRS} )

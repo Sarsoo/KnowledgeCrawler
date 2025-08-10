@@ -53,7 +53,7 @@ void FileContextCache::parse_all(ParseOperations operations) {
             if (!context->tags.empty())
             {
 #ifdef __cpp_lib_execution
-                std::lock_guard<std::mutex> lock{m};
+                std::lock_guard lock{m};
 #endif
                 for (const auto& tag : context->tags)
                 {
